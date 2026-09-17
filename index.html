@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="面向香港學生的零基礎 AI 動手實驗課：Teachable Machine、Transformer Explainer、Dify Cloud。" />
+  <title>動手 AI · 香港學生課堂實驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D4F4C'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23FF6B35'/%3E%3Ccircle cx='21' cy='14' r='3' fill='%23F4D35E'/%3E%3Cpath d='M8 22c2 3 14 3 16 0' stroke='%23E8F4F2' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header" data-reveal>
+    <a class="brand" href="#top" aria-label="動手 AI 首頁">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">動手 AI</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#labs">三個實驗</a>
+      <a href="#plan">90 分鐘課</a>
+      <a href="#tools">工具一覽</a>
+      <a href="#next">下一堂</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="開啟選單">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#labs">三個實驗</a>
+    <a href="#plan">90 分鐘課</a>
+    <a href="#tools">工具一覽</a>
+    <a href="#next">下一堂</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-brand">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-brand" id="hero-brand">動手 AI</p>
+        <h1>三個瀏覽器實驗，帶你親手摸到 AI</h1>
+        <p class="hero-lede">為香港零基礎學生設計：拍圖訓練分類器、看清語言模型如何續寫、再用課程資料搭一個問答助手。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#labs">開始看實驗</a>
+          <a class="btn btn-ghost" href="#plan">90 分鐘課表</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="scene">
+          <div class="scene-desk"></div>
+          <div class="scene-laptop">
+            <div class="scene-screen">
+              <div class="cam-feed">
+                <span class="obj cup"></span>
+                <span class="obj phone"></span>
+                <span class="scan"></span>
+              </div>
+              <div class="bars">
+                <i style="--h:72%"></i><i style="--h:38%"></i><i style="--h:91%"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why" id="why" data-reveal>
+      <div class="section-inner">
+        <p class="eyebrow">為什麼是這三個</p>
+        <h2>都能在瀏覽器完成，幾乎不用寫程式</h2>
+        <p class="section-lede">前兩個幾乎零配置；第三個由老師帶一次模板即可。學生把時間花在觀察、失敗與改進，而不是安裝環境。</p>
+        <ul class="why-points">
+          <li>
+            <strong>完整閉環</strong>
+            <span>採集 → 訓練 → 測試 → 再改進</span>
+          </li>
+          <li>
+            <strong>看得見過程</strong>
+            <span>機率、溫度、注意力不再只是名詞</span>
+          </li>
+          <li>
+            <strong>貼近真實用途</strong>
+            <span>用自己的課程資料搭問答助手</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section labs" id="labs" aria-labelledby="labs-title">
+      <div class="section-inner">
+        <p class="eyebrow">建議必做</p>
+        <h2 id="labs-title">三個最值得做的實驗</h2>
+
+        <article class="lab" id="lab-1" data-reveal>
+          <div class="lab-meta">
+            <span class="lab-num">①</span>
+            <span class="lab-time">30–40 分鐘</span>
+            <a class="lab-tool" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener noreferrer">Teachable Machine</a>
+          </div>
+          <h3>圖片分類：AI 認的是物體，還是背景？</h3>
+          <p>學生完整經歷「採集資料—訓練—測試—改進」。訓練在瀏覽器完成，可用攝像頭或上傳圖片，無需程式碼。</p>
+          <ol class="steps">
+            <li>建立三個類別：水杯、手機、空桌面。</li>
+            <li>每類採集約 30–50 張圖片，點擊訓練。</li>
+            <li>換背景、換人拿物品，或改變光線，再測試。</li>
+            <li>補充不同條件的圖片，重新訓練。</li>
+            <li>用事先留出的新圖片，對比兩次模型結果。</li>
+          </ol>
+          <p class="lab-insight">學生會親眼看到：訓練時很好，換環境就出錯——自然引出資料多樣性、測試集與泛化。</p>
+          <p class="lab-prep"><strong>準備：</strong>有攝像頭的電腦，或老師預先準備圖片。</p>
+        </article>
+
+        <article class="lab" id="lab-2" data-reveal>
+          <div class="lab-meta">
+            <span class="lab-num">②</span>
+            <span class="lab-time">20–30 分鐘</span>
+            <a class="lab-tool" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">Transformer Explainer</a>
+          </div>
+          <h3>LLM 生成：同一句話，為什麼每次續寫不一樣？</h3>
+          <p>瀏覽器內運行 GPT-2 small（約 124M 參數），可即時查看 token、注意力與輸出機率，並調整 temperature、top-k、top-p。</p>
+          <ol class="steps">
+            <li>輸入一句簡單英文，例如 <code>The weather today is</code>。</li>
+            <li>觀察下一個 token 的候選與機率。</li>
+            <li>在較低與較高 temperature 下，各重複生成幾次。</li>
+            <li>改動前面的句子，觀察候選詞如何變化。</li>
+          </ol>
+          <p class="lab-insight">零基礎先看<strong>分詞、機率、採樣</strong>三件事；注意力矩陣可作選做。</p>
+        </article>
+
+        <article class="lab" id="lab-3" data-reveal>
+          <div class="lab-meta">
+            <span class="lab-num">③</span>
+            <span class="lab-time">45–60 分鐘</span>
+            <a class="lab-tool" href="https://dify.ai/" target="_blank" rel="noopener noreferrer">Dify Cloud</a>
+          </div>
+          <h3>AI 助手：做一個能回答課程問題的機器人</h3>
+          <p>給每組一份短課程說明或活動安排。免費 Sandbox 提供 message credits，可用平台模型起步，學生不必先申請自己的 API key。</p>
+          <ol class="steps">
+            <li>選擇一個問答模板與模型。</li>
+            <li>上傳資料並連接知識庫。</li>
+            <li>設定回答要求，例如「根據資料回答，並指出依據」。</li>
+            <li>測試三類問題：資料寫明的、需綜合兩處的、資料沒有的。</li>
+            <li>修改設定，再比較回答。</li>
+          </ol>
+          <p class="lab-insight">這是基礎的知識庫問答（RAG）。進階可試帶工具的 agent 模板，觀察工具呼叫與回傳。</p>
+          <p class="lab-prep"><strong>建議：</strong>老師先跑通一個模板，學生主要改資料、提示詞與少量設定。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section plan" id="plan" data-reveal>
+      <div class="section-inner">
+        <p class="eyebrow">課堂節奏</p>
+        <h2>如果只有 90 分鐘</h2>
+        <p class="section-lede">先動手、再討論。Dify 留作下一堂 lab；今天把分類與生成的體感做扎實。</p>
+        <ol class="timeline">
+          <li>
+            <span class="t-min">40 分</span>
+            <div>
+              <strong>Teachable Machine</strong>
+              <p>訓練並改進自己的分類器</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-min">25 分</span>
+            <div>
+              <strong>Transformer Explainer</strong>
+              <p>觀察 LLM 如何逐步生成</p>
+            </div>
+          </li>
+          <li>
+            <span class="t-min">25 分</span>
+            <div>
+              <strong>小組比較與展示</strong>
+              <p>每組展示一個失敗案例及改進辦法</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section tools" id="tools" data-reveal>
+      <div class="section-inner">
+        <p class="eyebrow">課堂篩選</p>
+        <h2>適合瀏覽器操作的工具</h2>
+        <p class="section-lede">以下入口與門檻已核對官方說明；實驗時長為課堂建議，未逐一完成登入後全流程測試。</p>
+        <div class="table-wrap" role="region" aria-label="工具比較表" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Demo／入口</th>
+                <th>學生可以自己做什麼</th>
+                <th>門檻</th>
+                <th>建議時間</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="recommended">
+                <td><a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener noreferrer">Teachable Machine</a></td>
+                <td>拍攝圖片，訓練物品分類器並即時測試；也支援聲音與姿態</td>
+                <td>零程式碼，瀏覽器訓練</td>
+                <td>30–40 分</td>
+              </tr>
+              <tr>
+                <td><a href="https://playground.tensorflow.org/" target="_blank" rel="noopener noreferrer">TensorFlow Playground</a></td>
+                <td>調整神經元、學習率與噪聲，觀察分類邊界</td>
+                <td>零程式碼，老師先解幾個按鈕</td>
+                <td>20–30 分</td>
+              </tr>
+              <tr class="recommended">
+                <td><a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">Transformer Explainer</a></td>
+                <td>輸入句子，看分詞、注意力與下一個詞機率，調 temperature</td>
+                <td>零程式碼，GPT-2 在瀏覽器跑</td>
+                <td>20–30 分</td>
+              </tr>
+              <tr>
+                <td><a href="https://web.learningml.org/" target="_blank" rel="noopener noreferrer">LearningML</a></td>
+                <td>收集文字或圖片、標註、訓練；可再接 Scratch</td>
+                <td>視覺化介面；互動應用需拖拽積木</td>
+                <td>30–60 分</td>
+              </tr>
+              <tr>
+                <td><a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio</a></td>
+                <td>設系統指令，對比提示詞與示例</td>
+                <td>需 Google 帳號及使用資格</td>
+                <td>30–40 分</td>
+              </tr>
+              <tr class="recommended">
+                <td><a href="https://dify.ai/" target="_blank" rel="noopener noreferrer">Dify Cloud</a></td>
+                <td>上傳課程資料，搭問答助手；體驗工作流與 agent</td>
+                <td>需註冊、選模型與少量節點設定</td>
+                <td>45–60 分</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">粗體列為本課建議核心組合。香港課堂請留意：Google AI Studio 要求 18 歲以上，且中國內地未列支援地區；若學生需經特定網路環境存取，不宜設為必做項目。</p>
+      </div>
+    </section>
+
+    <section class="section next" id="next" data-reveal>
+      <div class="section-inner">
+        <p class="eyebrow">延伸</p>
+        <h2>下一堂課與現成教材</h2>
+        <div class="next-grid">
+          <div>
+            <h3>Dify 單獨成一堂 lab</h3>
+            <p>第一次接觸平台時，由老師帶模板最穩。學生專注改資料、提示詞與測試問題設計。</p>
+          </div>
+          <div>
+            <h3>Experience AI</h3>
+            <p>Raspberry Pi Foundation 與 Google DeepMind 合作的免費教學資源。<a href="https://experience-ai.org/" target="_blank" rel="noopener noreferrer">Experience AI</a> 中的 <a href="https://experience-ai.org/en/units/solving-problems-with-ai" target="_blank" rel="noopener noreferrer">Solving problems with AI</a> 很貼近動手實驗，可改編給零基礎大學生。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-inner">
+      <p><span class="brand-text">動手 AI</span> · 面向香港學生的零基礎課堂實驗指南</p>
+      <p class="footer-meta">開源於 GitHub Pages · 工具連結指向各官方入口</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
