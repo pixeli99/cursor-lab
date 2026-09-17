@@ -435,28 +435,6 @@ main,
   50% { opacity: 1; transform: scaleY(1.08); }
 }
 
-.float-chip {
-  position: absolute;
-  padding: 0.4rem 0.7rem;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--line);
-  border-radius: 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--teal-800);
-  white-space: nowrap;
-  animation: floaty 4.5s ease-in-out infinite;
-}
-
-.chip-a { top: 8%; right: 2%; animation-delay: 0s; }
-.chip-b { top: 42%; right: -2%; animation-delay: 0.8s; }
-.chip-c { bottom: 4%; left: 4%; animation-delay: 1.4s; }
-
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
 @media (min-width: 900px) {
   .hero {
     grid-template-columns: 1.05fr 0.95fr;
