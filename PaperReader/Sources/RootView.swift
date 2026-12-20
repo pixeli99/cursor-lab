@@ -16,6 +16,7 @@ struct RootView: View {
                 .tabItem { Label("收藏", systemImage: "bookmark") }
                 .tag(LibraryTab.saved)
         }
+        .toolbarBackground(Palette.paper, for: .tabBar)
     }
 }
 
@@ -54,7 +55,8 @@ struct PaperBrowser: View {
                 NavigationSplitView {
                     listColumn
                         .navigationTitle(tab.title)
-                        .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 440)
+                        .navigationBarTitleDisplayMode(.inline)
+                        .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 420)
                 } detail: {
                     NavigationStack {
                         if let selectedID, let paper = library.paper(id: selectedID) {
@@ -65,7 +67,7 @@ struct PaperBrowser: View {
                                     }
                                 }
                         } else {
-                            ContentUnavailableView("选一篇开始读", systemImage: "book", description: Text("打开后左边是目录，右边是正文。"))
+                            emptyDetail
                         }
                     }
                 }
@@ -73,6 +75,7 @@ struct PaperBrowser: View {
                 NavigationStack(path: $path) {
                     listColumn
                         .navigationTitle(tab.title)
+                        .navigationBarTitleDisplayMode(.large)
                         .navigationDestination(for: String.self) { id in
                             if let paper = library.paper(id: id) {
                                 ReaderView(paper: paper)
@@ -96,44 +99,58 @@ struct PaperBrowser: View {
         }
     }
 
+    private var emptyDetail: some View {
+        VStack(spacing: 10) {
+            Text("选一篇开始读")
+                .font(ReadingFont.title(28))
+                .foregroundStyle(Palette.ink)
+            Text("左边是目录，右边是正文。")
+                .font(.subheadline)
+                .foregroundStyle(Palette.muted)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.paper)
+    }
+
     private var listColumn: some View {
-        List(selection: horizontalSizeClass == .regular ? $selectedID : nil) {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
                 Text(subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .listRowSeparator(.hidden)
+                    .foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+
                 FilterBar()
-                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 8, trailing: 16))
-                    .listRowSeparator(.hidden)
-            }
 
-            if tab == .today, library.query.isEmpty, let last = library.lastOpened {
-                Section("继续阅读") {
-                    paperRow(last)
+                if tab == .today, library.query.isEmpty, let last = library.lastOpened {
+                    continueCard(last)
                 }
-            }
 
-            Section {
                 if papers.isEmpty {
                     Text("这里还没有条目。")
-                        .foregroundStyle(.secondary)
+                        .font(.subheadline)
+                        .foregroundStyle(Palette.muted)
+                        .padding(.top, 8)
                 } else {
                     ForEach(papers) { paper in
                         paperRow(paper)
                     }
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
+            .padding(.trailing, horizontalSizeClass == .regular ? 0 : 76)
         }
-        .listStyle(.plain)
-        .safeAreaPadding()
-        .safeAreaPadding(.trailing, horizontalSizeClass == .regular ? 0 : 56)
+        .background(Palette.paper)
+        .toolbarBackground(Palette.paper, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private var subtitle: String {
         switch tab {
         case .today:
-            return "\(library.latestDay) · \(papers.count) 篇，来自 Notion 研究工作台"
+            return "\(library.latestDay) · \(papers.count) 篇"
         case .library:
             return "共 \(library.papers.count) 篇，当前显示 \(papers.count) 篇"
         case .saved:
@@ -141,16 +158,50 @@ struct PaperBrowser: View {
         }
     }
 
+    private func continueCard(_ paper: Paper) -> some View {
+        Button {
+            open(paper)
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text("继续")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Palette.accent)
+                Text(paper.readingTitle)
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .paperCard()
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("继续阅读 \(paper.readingTitle)")
+    }
+
     @ViewBuilder
     private func paperRow(_ paper: Paper) -> some View {
-        let row = PaperRow(paper: paper)
         if horizontalSizeClass == .regular {
-            row
-                .tag(paper.id)
-                .contentShape(Rectangle())
-                .onTapGesture { selectedID = paper.id }
+            Button {
+                selectedID = paper.id
+            } label: {
+                PaperRow(paper: paper, selected: selectedID == paper.id)
+            }
+            .buttonStyle(.plain)
         } else {
-            NavigationLink(value: paper.id) { row }
+            NavigationLink(value: paper.id) {
+                PaperRow(paper: paper, selected: false)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func open(_ paper: Paper) {
+        if horizontalSizeClass == .regular {
+            selectedID = paper.id
+        } else {
+            path = [paper.id]
         }
     }
 }
@@ -161,52 +212,18 @@ struct FilterBar: View {
     var body: some View {
         ChipFlow(spacing: 8) {
             ForEach(LibraryFilter.allCases) { filter in
+                let selected = library.filter == filter
                 Button(filter.rawValue) {
                     library.filter = filter
                 }
-                .buttonStyle(.bordered)
-                .tint(library.filter == filter ? Color.accentColor : Color.secondary)
-                .accessibilityAddTraits(library.filter == filter ? .isSelected : [])
+                .font(.subheadline)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .foregroundStyle(selected ? Palette.paper : Palette.ink)
+                .background(selected ? Palette.ink : Palette.card, in: Capsule())
+                .overlay(Capsule().stroke(selected ? Palette.ink : Palette.line, lineWidth: 1))
+                .accessibilityAddTraits(selected ? .isSelected : [])
             }
-        }
-    }
-}
-
-struct ChipFlow: Layout {
-    var spacing: CGFloat = 8
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? 320
-        var x: CGFloat = 0
-        var y: CGFloat = 0
-        var rowHeight: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > 0 && x + size.width > maxWidth {
-                x = 0
-                y += rowHeight + spacing
-                rowHeight = 0
-            }
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
-        }
-        return CGSize(width: maxWidth, height: y + rowHeight)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX
-        var y = bounds.minY
-        var rowHeight: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > bounds.minX && x + size.width > bounds.maxX {
-                x = bounds.minX
-                y += rowHeight + spacing
-                rowHeight = 0
-            }
-            subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
         }
     }
 }
@@ -214,45 +231,52 @@ struct ChipFlow: Layout {
 struct PaperRow: View {
     @EnvironmentObject private var library: PaperLibrary
     let paper: Paper
+    var selected = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(paper.topic)
-                    .font(.caption)
-                    .foregroundStyle(.tint)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Palette.accent)
                 Spacer()
-                Text(paper.runLabel)
+                Text(paper.day)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.muted)
             }
-            Text(paper.displayTitle)
-                .font(.headline)
-                .foregroundStyle(.primary)
+            Text(paper.readingTitle)
+                .font(ReadingFont.title(20))
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             Text(paper.summaryZh.isEmpty ? paper.summary : paper.summaryZh)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .lineLimit(3)
-            HStack {
-                Text(paper.arxivId.map { "arXiv:\($0)" } ?? "讨论")
+                .foregroundStyle(Palette.muted)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+            HStack(spacing: 8) {
+                Text(paper.arxivId.map { "arXiv \($0)" } ?? "讨论")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.muted)
                 Spacer()
                 if library.saved.contains(paper.id) { badge("收藏") }
                 if library.later.contains(paper.id) { badge("稍后") }
                 if library.read.contains(paper.id) { badge("已读") }
             }
         }
-        .padding(.vertical, 6)
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .paperCard(selected: selected)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(paper.displayTitle)
+        .accessibilityLabel(paper.readingTitle)
     }
 
     private func badge(_ text: String) -> some View {
         Text(text)
-            .font(.caption2)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(.tint.opacity(0.12), in: Capsule())
+            .font(.caption2.weight(.medium))
+            .foregroundStyle(Palette.accent)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Palette.accentSoft, in: Capsule())
     }
 }

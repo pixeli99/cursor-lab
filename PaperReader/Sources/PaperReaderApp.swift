@@ -8,6 +8,8 @@ struct PaperReaderApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(library)
+                .tint(Palette.accent)
+                .preferredColorScheme(.light)
         }
     }
 }

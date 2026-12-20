@@ -21,7 +21,19 @@ struct Paper: Codable, Identifiable, Hashable {
     var arxivId: String?
 
     var displayTitle: String { titleZh.isEmpty ? title : titleZh }
+    var readingTitle: String { Self.shortTitle(displayTitle) }
+    var readingTitleEN: String { Self.shortTitle(title) }
     var day: String { String(runLabel.prefix(10)) }
+
+    private static func shortTitle(_ raw: String) -> String {
+        let markers = ["（arXiv:", "(arXiv:", " — arXiv:", " - arXiv:"]
+        for marker in markers {
+            if let range = raw.range(of: marker) {
+                return String(raw[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+        }
+        return raw
+    }
 
     var searchableText: String {
         [title, titleZh, summary, summaryZh, topic, arxivId ?? ""].joined(separator: " ").lowercased()
@@ -49,6 +61,14 @@ enum ReadingLanguage: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .zh: return "中"
+        case .en: return "EN"
+        case .both: return "对照"
+        }
+    }
+
+    var menuTitle: String {
+        switch self {
+        case .zh: return "中文"
         case .en: return "EN"
         case .both: return "对照"
         }

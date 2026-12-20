@@ -11,6 +11,7 @@
 		58FD1875F856EBC7D48B3CEE /* ReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B13CC1D0D10415C560F2A3 /* ReaderView.swift */; };
 		5FC57D1D24BFE73078758172 /* PaperReaderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3823B51B8CC6BC132E1B1CB6 /* PaperReaderApp.swift */; };
 		9AB57277003C713C6462037C /* papers.json in Resources */ = {isa = PBXBuildFile; fileRef = 33173DC95611D3801AD883DE /* papers.json */; };
+		CC6688A7AD5F3C47272418FF /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF63F47D340AC26B76F03BAE /* Theme.swift */; };
 		E371B43660D15912EBB6B075 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BB2297BFBF4E96F74E8B9E /* RootView.swift */; };
 		F66005EDC85C2DCCCD445386 /* Paper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878CAC65177626001E451D55 /* Paper.swift */; };
 /* End PBXBuildFile section */
@@ -23,6 +24,7 @@
 		86683C37CFB8D683C7EEAA0B /* PaperReader.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PaperReader.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		878CAC65177626001E451D55 /* Paper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paper.swift; sourceTree = "<group>"; };
 		AE12A6D657B163D830BA536C /* PaperLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperLibrary.swift; sourceTree = "<group>"; };
+		DF63F47D340AC26B76F03BAE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -68,6 +70,7 @@
 				3823B51B8CC6BC132E1B1CB6 /* PaperReaderApp.swift */,
 				04B13CC1D0D10415C560F2A3 /* ReaderView.swift */,
 				64BB2297BFBF4E96F74E8B9E /* RootView.swift */,
+				DF63F47D340AC26B76F03BAE /* Theme.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -144,6 +147,7 @@
 				5FC57D1D24BFE73078758172 /* PaperReaderApp.swift in Sources */,
 				58FD1875F856EBC7D48B3CEE /* ReaderView.swift in Sources */,
 				E371B43660D15912EBB6B075 /* RootView.swift in Sources */,
+				CC6688A7AD5F3C47272418FF /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
