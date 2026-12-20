@@ -1,0 +1,6 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcuserstate
+PaperReader/PaperReader.xcodeproj/xcuserdata/
+PaperReader/PaperReader.xcodeproj/project.xcworkspace/xcuserdata/
